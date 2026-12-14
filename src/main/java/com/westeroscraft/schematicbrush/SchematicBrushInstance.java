@@ -10,16 +10,13 @@ import com.sk89q.worldedit.LocalSession;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.EmptyClipboardException;
 import com.sk89q.worldedit.extent.Extent;
-import com.sk89q.worldedit.extent.MaskingExtent;
 import com.sk89q.worldedit.extent.clipboard.Clipboard;
 import com.sk89q.worldedit.regions.Region;
 import com.sk89q.worldedit.session.ClipboardHolder;
 import com.sk89q.worldedit.session.PasteBuilder;
 import com.sk89q.worldedit.entity.Player;
 import com.sk89q.worldedit.function.pattern.Pattern;
-import com.sk89q.worldedit.function.mask.BlockTypeMask;
 import com.sk89q.worldedit.function.operation.Operations;
-import com.sk89q.worldedit.world.block.BlockTypes;
 
 import com.westeroscraft.schematicbrush.SchematicDef.Flip;
 import com.westeroscraft.schematicbrush.SchematicDef.Placement;
@@ -111,7 +108,7 @@ public class SchematicBrushInstance implements Brush {
     // hasn't finished flushing), which was causing random blocks to be dropped.
     Extent pasteTarget = editsession;
     if (!replaceall) {
-      pasteTarget = new MaskingExtent(editsession, new BlockTypeMask(editsession, BlockTypes.AIR));
+      pasteTarget = new AirOnlyExtent(editsession);
     }
     PasteBuilder pb = cliph.createPaste(pasteTarget).to(ppos)
         .ignoreAirBlocks(skipair);
